@@ -372,7 +372,7 @@ export const portfolio = {
     {
       index: '01',
       title: { id: 'Pengembangan Web & Mobile', en: 'Web & Mobile Development' },
-      items: 'React 19, TypeScript, JavaScript, Tailwind CSS, Vite, PWA & Android TWA, Flutter',
+      items: 'React 19, TypeScript, JavaScript, Tailwind CSS, Vite, PWA & Android TWA',
       proof: ['Spendy (Live)', 'SIAP Markom', 'Rutiva Notes'],
     },
     {
