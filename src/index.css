@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: #16C75B;
+  --color-accent-hover: #12B04F;
+  --color-accent-ink: var(--accent-ink);
+  --color-dark-panel: var(--dark-panel);
+}
+
+:root {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --band: #EAEFE8;
+  --ink: #0F172A;
+  --muted: #334155;
+  --border: #CBD5E1;
+  --accent-ink: #047857;
+  --dark-panel: #111827;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0D1017;
+  --surface: #141924;
+  --band: #111621;
+  --ink: #F3F4F6;
+  --muted: #9AA4B2;
+  --border: #222B3B;
+  --accent-ink: #16C75B;
+  --dark-panel: #151C2A;
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-padding-top: 67px;
+}
+
+/* Smooth 300ms theme color transition */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* Gentle 12s ambient hero gradient drift */
+@keyframes hero-drift {
+  0%, 100% {
+    transform: translate3d(-6%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.1);
+  }
+}
+
+/* Gentle levitation for the Hero editorial stamp */
+@keyframes stamp-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+/* Calm live-indicator ping ring */
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Slow editorial asterisk spin */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle breathing bar chart inside project mockups */
+@keyframes bar-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.76);
+  }
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(44rem 30rem at 12% 20%, rgba(22, 199, 91, 0.22), transparent 62%),
+    radial-gradient(36rem 26rem at 86% 18%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(30rem 22rem at 54% 85%, rgba(250, 204, 21, 0.08), transparent 65%);
+  animation: hero-drift 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dark .hero-ambient {
+  background:
+    radial-gradient(42rem 28rem at 14% 24%, rgba(22, 199, 91, 0.24), transparent 64%),
+    radial-gradient(36rem 26rem at 86% 20%, rgba(22, 199, 91, 0.16), transparent 62%),
+    radial-gradient(28rem 20rem at 52% 82%, rgba(16, 185, 129, 0.1), transparent 65%);
+}
+
+/* Crisp subtle dot grid that gives light mode editorial texture */
+.hero-dots {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 38%, #000 30%, transparent 100%);
+}
+
+.dark .hero-dots {
+  background-image: radial-gradient(rgba(243, 244, 246, 0.07) 1px, transparent 1px);
+}
+
+.stamp-float {
+  animation: stamp-float 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.status-ping {
+  animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.spin-slow {
+  display: inline-block;
+  animation: spin-slow 18s linear infinite;
+}
+
+.bar-breathe {
+  transform-origin: bottom;
+  animation: bar-breathe 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-ambient,
+  .stamp-float,
+  .status-ping,
+  .spin-slow,
+  .bar-breathe {
+    animation: none;
+    will-change: auto;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean 1-page A4 single-column ATS print rules (used only by local DEV CV tool) */
+@page {
+  size: A4 portrait;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: "Calibri", Arial, Helvetica, sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #ats-resume-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #ats-resume-sheet section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #ats-resume-sheet h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
