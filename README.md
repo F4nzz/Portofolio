@@ -132,7 +132,6 @@ Portofolio/
 │       ├── Experience.tsx      # Bagian 03 / Pengalaman
 │       ├── Skills.tsx          # Bagian 04 / Kompetensi
 │       ├── Contact.tsx         # Bagian 05 / Kontak (topik cepat + spotlight) & Footer
-│       ├── AtsResumeTool.tsx   # Generator CV ATS 1 halaman A4 (khusus lokal DEV)
 │       └── Reveal.tsx          # Wrapper animasi scroll reveal & garis pembatas
 ├── package.json
 ├── tsconfig.json
