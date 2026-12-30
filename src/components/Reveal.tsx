@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { motion } from 'motion/react'
+import type { Lang } from '../data/portfolio'
 
 interface RevealProps {
   children: ReactNode
@@ -37,5 +38,38 @@ export function DrawLine({ className = '', delay = 0 }: { className?: string; de
       style={{ transformOrigin: 'left' }}
       className={`h-px w-full bg-border ${className}`}
     />
+  )
+}
+
+/**
+ * Ultra-subtle instant glide when switching ID <-> EN.
+ * Starts at opacity 0.72 (no blank flash, no wait delay) with a 3px micro-settle.
+ */
+export function LangText({
+  lang,
+  children,
+  className = '',
+}: {
+  lang: Lang
+  children: ReactNode
+  className?: string
+}) {
+  const prevLang = useRef(lang)
+  const switched = prevLang.current !== lang
+
+  useEffect(() => {
+    prevLang.current = lang
+  }, [lang])
+
+  return (
+    <motion.span
+      key={lang}
+      initial={switched ? { opacity: 0.72, y: 3 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.span>
   )
 }

@@ -1,5 +1,5 @@
 import { portfolio, type Lang } from '../data/portfolio'
-import { DrawLine, Reveal } from './Reveal'
+import { DrawLine, LangText, Reveal } from './Reveal'
 
 interface SkillsProps {
   lang: Lang
@@ -24,10 +24,12 @@ export function Skills({ lang }: SkillsProps) {
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal delay={0.05}>
             <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[clamp(34px,4.5vw,56px)] sm:leading-[1.1] sm:tracking-[-0.04em]">
-              {t.skillsTitleStart}{' '}
-              <em className="font-serif font-normal italic text-accent-ink">
-                {t.skillsTitleEm}
-              </em>
+              <LangText lang={lang}>
+                {t.skillsTitleStart}{' '}
+                <em className="font-serif font-normal italic text-accent-ink">
+                  {t.skillsTitleEm}
+                </em>
+              </LangText>
             </h2>
           </Reveal>
 
@@ -41,7 +43,7 @@ export function Skills({ lang }: SkillsProps) {
                   </span>
                   <div>
                     <h3 className="text-base font-bold text-ink transition-colors duration-200 group-hover:text-accent-ink">
-                      {group.title[lang]}
+                      <LangText lang={lang}>{group.title[lang]}</LangText>
                     </h3>
                     <p className="mt-1.5 text-sm leading-[1.75] text-muted">{group.items}</p>
 

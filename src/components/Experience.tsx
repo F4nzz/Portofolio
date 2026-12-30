@@ -1,5 +1,5 @@
 import { portfolio, type Lang } from '../data/portfolio'
-import { DrawLine, Reveal } from './Reveal'
+import { DrawLine, LangText, Reveal } from './Reveal'
 
 interface ExperienceProps {
   lang: Lang
@@ -37,10 +37,10 @@ export function Experience({ lang }: ExperienceProps) {
                     {exp.organization}
                   </p>
                   <h3 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-ink transition-colors duration-200 group-hover:text-accent-ink sm:text-[26px]">
-                    {exp.role[lang]}
+                    <LangText lang={lang}>{exp.role[lang]}</LangText>
                   </h3>
                   <p className="mt-2.5 max-w-[660px] text-[14.5px] leading-[1.75] text-muted">
-                    {exp.summary[lang]}
+                    <LangText lang={lang}>{exp.summary[lang]}</LangText>
                   </p>
 
                   <ul className="mt-3.5 max-w-[680px] space-y-2 text-sm leading-[1.68] text-muted">
@@ -50,7 +50,7 @@ export function Experience({ lang }: ExperienceProps) {
                           className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                           aria-hidden="true"
                         />
-                        <span>{bullet}</span>
+                        <LangText lang={lang}>{bullet}</LangText>
                       </li>
                     ))}
                   </ul>

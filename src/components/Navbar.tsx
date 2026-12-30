@@ -103,9 +103,20 @@ export function Navbar({
             whileTap={{ scale: 0.94 }}
             onClick={onToggleLang}
             aria-label={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
-            className="rounded-full border border-border bg-transparent px-3 py-1.5 font-mono text-[10.5px] font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+            className="inline-flex h-8 min-w-[54px] items-center justify-center overflow-hidden rounded-full border border-border bg-transparent px-3 font-mono text-[10.5px] font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
           >
-            {lang === 'id' ? 'EN ↗' : 'ID ↗'}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={lang}
+                initial={{ y: '120%' }}
+                animate={{ y: '0%' }}
+                exit={{ y: '-120%' }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {lang === 'id' ? 'EN ↗' : 'ID ↗'}
+              </motion.span>
+            </AnimatePresence>
           </motion.button>
 
           <motion.button

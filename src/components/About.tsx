@@ -1,5 +1,5 @@
 import { portfolio, type Lang } from '../data/portfolio'
-import { DrawLine, Reveal } from './Reveal'
+import { DrawLine, LangText, Reveal } from './Reveal'
 
 interface AboutProps {
   lang: Lang
@@ -17,22 +17,26 @@ export function About({ lang }: AboutProps) {
         <Reveal>
           <div className="mb-6 flex items-center gap-3 font-mono text-xs font-medium tracking-[1px] text-muted sm:mb-10">
             <span className="text-accent-ink">01 /</span>
-            <span>{t.aboutKicker}</span>
+            <LangText lang={lang}>{t.aboutKicker}</LangText>
           </div>
         </Reveal>
 
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal delay={0.05}>
             <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[clamp(34px,4.5vw,56px)] sm:leading-[1.1] sm:tracking-[-0.04em]">
-              {t.aboutTitleStart}{' '}
-              <em className="font-serif font-normal italic text-accent-ink">{t.aboutTitleEm}</em>
+              <LangText lang={lang}>
+                {t.aboutTitleStart}{' '}
+                <em className="font-serif font-normal italic text-accent-ink">{t.aboutTitleEm}</em>
+              </LangText>
             </h2>
           </Reveal>
 
           <Reveal delay={0.12}>
             <div className="space-y-5 text-[15px] leading-[1.85] text-muted">
               {t.aboutParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+                <p key={idx}>
+                  <LangText lang={lang}>{paragraph}</LangText>
+                </p>
               ))}
             </div>
 

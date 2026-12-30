@@ -2,7 +2,7 @@ import { useRef, useState, type MouseEvent } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { motion } from 'motion/react'
 import { portfolio, type Lang } from '../data/portfolio'
-import { Reveal } from './Reveal'
+import { LangText, Reveal } from './Reveal'
 
 interface ContactProps {
   lang: Lang
@@ -74,8 +74,10 @@ export function Contact({ lang }: ContactProps) {
             </p>
 
             <h2 className="relative z-10 mt-5 max-w-2xl text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:mt-6 sm:text-[clamp(36px,5.5vw,64px)] sm:leading-[1.08] sm:tracking-[-0.04em]">
-              {t.contactTitleStart}{' '}
-              <em className="font-serif font-normal italic text-accent">{t.contactTitleEm}</em>
+              <LangText lang={lang}>
+                {t.contactTitleStart}{' '}
+                <em className="font-serif font-normal italic text-accent">{t.contactTitleEm}</em>
+              </LangText>
             </h2>
 
             <div className="relative z-10 mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

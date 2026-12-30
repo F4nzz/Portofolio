@@ -3,7 +3,7 @@ import { ArrowUpRight, BookOpen, Download, Lock, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { portfolio, type Lang, type ProjectData } from '../data/portfolio'
 import { ProjectArtwork } from './ProjectArtwork'
-import { Reveal } from './Reveal'
+import { LangText, Reveal } from './Reveal'
 
 interface ProjectsProps {
   lang: Lang
@@ -46,13 +46,15 @@ export function Projects({ lang }: ProjectsProps) {
 
           <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:gap-4 lg:flex-row lg:items-end">
             <h2 className="text-[28px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[clamp(30px,3.8vw,46px)] sm:leading-[1.1] sm:tracking-[-0.04em]">
-              {t.projectsTitleStart}{' '}
-              <em className="font-serif font-normal italic text-accent-ink">
-                {t.projectsTitleEm}
-              </em>
+              <LangText lang={lang}>
+                {t.projectsTitleStart}{' '}
+                <em className="font-serif font-normal italic text-accent-ink">
+                  {t.projectsTitleEm}
+                </em>
+              </LangText>
             </h2>
             <p className="max-w-[380px] text-sm leading-[1.7] text-muted lg:pb-1">
-              {t.projectsLead}
+              <LangText lang={lang}>{t.projectsLead}</LangText>
             </p>
           </div>
         </Reveal>
@@ -106,7 +108,7 @@ export function Projects({ lang }: ProjectsProps) {
                     </h3>
 
                     <p className="mt-2 text-sm leading-[1.65] text-muted">
-                      {project.description[lang]}
+                      <LangText lang={lang}>{project.description[lang]}</LangText>
                     </p>
 
                     <div className="mt-4 flex flex-wrap gap-1.5">

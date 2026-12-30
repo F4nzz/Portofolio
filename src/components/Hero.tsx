@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { portfolio, type Lang } from '../data/portfolio'
+import { LangText } from './Reveal'
 
 interface HeroProps {
   lang: Lang
@@ -50,7 +51,7 @@ export function Hero({ lang }: HeroProps) {
                   <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-accent" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                 </span>
-                <span>{t.heroEyebrow}</span>
+                <LangText lang={lang}>{t.heroEyebrow}</LangText>
               </motion.p>
             </div>
 
@@ -62,7 +63,7 @@ export function Hero({ lang }: HeroProps) {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.6, delay: 0.08, ease: heroEase }}
                 >
-                  {t.heroTitleStart}
+                  <LangText lang={lang}>{t.heroTitleStart}</LangText>
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-1.5">
@@ -72,7 +73,7 @@ export function Hero({ lang }: HeroProps) {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.6, delay: 0.18, ease: heroEase }}
                 >
-                  {t.heroTitleEm}
+                  <LangText lang={lang}>{t.heroTitleEm}</LangText>
                 </motion.em>
               </span>
             </h1>
@@ -83,7 +84,7 @@ export function Hero({ lang }: HeroProps) {
               transition={{ duration: 0.6, delay: 0.28, ease: heroEase }}
               className="mt-4 max-w-[520px] text-[15px] leading-[1.75] text-muted"
             >
-              {t.heroLead}
+              <LangText lang={lang}>{t.heroLead}</LangText>
             </motion.p>
 
             <motion.div
@@ -99,7 +100,7 @@ export function Hero({ lang }: HeroProps) {
                 transition={{ duration: 0.2, ease: heroEase }}
                 className="group inline-flex flex-1 items-center justify-center gap-4 rounded-xl bg-accent px-5 py-3 text-xs font-bold tracking-[0.02em] text-[#111827] shadow-[0_12px_28px_-10px_rgba(22,199,91,0.6)] hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:gap-5"
               >
-                <span>{t.heroCta}</span>
+                <LangText lang={lang}>{t.heroCta}</LangText>
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -114,7 +115,7 @@ export function Hero({ lang }: HeroProps) {
                 transition={{ duration: 0.2 }}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-xs font-bold text-ink transition-colors duration-200 hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:border-0 sm:bg-transparent sm:px-1 sm:py-2"
               >
-                <span>{t.heroSecondary}</span>
+                <LangText lang={lang}>{t.heroSecondary}</LangText>
                 <span className="text-accent-ink" aria-hidden="true">↓</span>
               </motion.a>
             </motion.div>
@@ -192,7 +193,7 @@ export function Hero({ lang }: HeroProps) {
       <div className="border-y border-white/10 bg-dark-panel text-white">
         <div className="mx-auto flex w-[min(1160px,calc(100%-32px))] flex-col items-start justify-between gap-2 py-5 sm:w-[min(1160px,calc(100%-64px))] sm:py-4 md:flex-row md:items-center">
           <p className="max-w-[760px] font-serif text-[15px] italic leading-relaxed text-white/95 sm:text-lg">
-            &ldquo;{t.introQuote}&rdquo;
+            &ldquo;<LangText lang={lang}>{t.introQuote}</LangText>&rdquo;
           </p>
           <span className="shrink-0 font-mono text-[9.5px] tracking-[1.2px] text-white/60">
             — {portfolio.shortName}
