@@ -2,8 +2,6 @@ import type { ProjectArtworkKey } from '../data/portfolio'
 
 interface ProjectArtworkProps {
   artwork: ProjectArtworkKey
-  watermark: string
-  index: string
 }
 
 export function ProjectArtwork({ artwork }: ProjectArtworkProps) {

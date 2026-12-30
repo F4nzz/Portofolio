@@ -18,7 +18,6 @@ export interface CaseStudyData {
 
 export interface ProjectData {
   id: string
-  index: string
   category: Record<Lang, string>
   status: Record<Lang, string>
   isLive?: boolean
@@ -26,7 +25,6 @@ export interface ProjectData {
   description: Record<Lang, string>
   stack: string[]
   artwork: ProjectArtworkKey
-  watermark: string
   liveUrl?: string
   liveLabel?: Record<Lang, string>
   secondaryUrl?: string
@@ -195,7 +193,6 @@ export const portfolio = {
   projects: [
     {
       id: 'spendy',
-      index: '01',
       category: { id: '01 · PWA & ANDROID', en: '01 · PWA & ANDROID' },
       status: { id: 'LIVE · v2.16.3', en: 'LIVE · v2.16.3' },
       isLive: true,
@@ -206,7 +203,6 @@ export const portfolio = {
       },
       stack: ['React 19', 'Tailwind v4', 'Dexie.js', 'Supabase', 'Groq AI'],
       artwork: 'spendy',
-      watermark: 'spendy.',
       liveUrl: 'https://spendy-df3.pages.dev',
       liveLabel: { id: 'Buka Web', en: 'Live App' },
       secondaryUrl: 'https://spendy-df3.pages.dev/Spendy.apk',
@@ -237,7 +233,6 @@ export const portfolio = {
     },
     {
       id: 'siap-markom',
-      index: '02',
       category: { id: '02 · SISTEM KAMPUS', en: '02 · CAMPUS SYSTEM' },
       status: { id: 'INTERNAL · BSI', en: 'INTERNAL · BSI' },
       title: 'SIAP Markom',
@@ -247,7 +242,6 @@ export const portfolio = {
       },
       stack: ['React', 'Express.js', 'MySQL', 'Chart.js', 'Leaflet'],
       artwork: 'siap-markom',
-      watermark: 'SIAP.',
       caseStudy: {
         metrics: [
           { value: '5.000 baris', label: { id: 'Impor Excel / CSV', en: 'Excel / CSV Import' } },
@@ -278,7 +272,6 @@ export const portfolio = {
     },
     {
       id: 'rutiva-notes',
-      index: '03',
       category: { id: '03 · PRODUKTIVITAS', en: '03 · PRODUCTIVITY' },
       status: { id: 'DALAM PENGEMBANGAN', en: 'IN DEVELOPMENT' },
       title: 'Rutiva Notes',
@@ -288,7 +281,6 @@ export const portfolio = {
       },
       stack: ['React 19', 'Tailwind v4', 'Dexie.js', 'pdfjs-dist', 'Tesseract.js'],
       artwork: 'rutiva',
-      watermark: 'rutiva.',
       caseStudy: {
         metrics: [
           { value: '100% Offline', label: { id: 'IndexedDB Lokal', en: 'Local IndexedDB' } },

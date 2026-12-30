@@ -75,11 +75,7 @@ export function Projects({ lang }: ProjectsProps) {
                 className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgba(17,24,39,0.04),0_12px_28px_-14px_rgba(17,24,39,0.12)] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_20px_38px_-16px_rgba(10,125,55,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-2xs dark:hover:shadow-md"
               >
                 <div className="relative">
-                  <ProjectArtwork
-                    artwork={project.artwork}
-                    watermark={project.watermark}
-                    index={project.index}
-                  />
+                  <ProjectArtwork artwork={project.artwork} />
                   {/* Hover hint pill (Enrico Deiana-inspired micro-interaction) */}
                   <span
                     aria-hidden="true"
