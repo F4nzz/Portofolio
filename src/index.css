@@ -49,6 +49,18 @@ html {
   scroll-padding-top: 67px;
 }
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
 /* Smooth 300ms theme color transition */
 html.theme-transition,
 html.theme-transition *,

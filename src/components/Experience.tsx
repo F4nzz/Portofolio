@@ -11,11 +11,11 @@ export function Experience({ lang }: ExperienceProps) {
   return (
     <section
       id="pengalaman"
-      className="flex flex-col justify-center bg-band py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
+      className="flex flex-col justify-center bg-band py-12 sm:py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-32px))] sm:w-[min(1160px,calc(100%-64px))]">
         <Reveal>
-          <div className="mb-8 flex items-center gap-3 font-mono text-xs font-medium tracking-[1px] text-muted">
+          <div className="mb-6 flex items-center gap-3 font-mono text-xs font-medium tracking-[1px] text-muted sm:mb-8">
             <span className="text-accent-ink">03 /</span>
             <span>{t.expKicker}</span>
           </div>

@@ -252,12 +252,12 @@ export function AtsResumeTool({ lang }: AtsResumeToolProps) {
 
   return (
     <>
-      {/* Local-only floating trigger button */}
+      {/* Local-only floating trigger button (desktop only so it never overlaps mobile UI) */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         title="Hanya tampil di mode lokal (localhost)"
-        className="print:hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-dark-panel px-4 py-2.5 text-xs font-bold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent cursor-pointer"
+        className="print:hidden fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-border bg-dark-panel px-4 py-2.5 text-xs font-bold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent md:inline-flex cursor-pointer"
       >
         <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
         <span>{isId ? 'CV ATS (Lokal)' : 'ATS CV (Local)'}</span>

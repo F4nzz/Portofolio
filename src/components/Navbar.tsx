@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { navItems, portfolio, type Lang, type SectionId } from '../data/portfolio'
@@ -29,8 +29,22 @@ export function Navbar({
     restDelta: 0.001,
   })
 
+  const handleMobileNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    id: SectionId,
+  ) => {
+    event.preventDefault()
+    setMobileOpen(false)
+    const target = document.getElementById(id)
+    if (!target) return
+    const headerOffset = 67
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset
+    window.scrollTo({ top, behavior: 'smooth' })
+    window.history.replaceState(null, '', `#${id}`)
+  }
+
   return (
-    <header className="sticky top-0 z-40 bg-bg/88 shadow-[0_1px_0_rgba(17,24,39,0.06)] backdrop-blur-lg dark:shadow-none">
+    <header className="sticky top-0 z-50 bg-bg/92 shadow-[0_1px_0_rgba(17,24,39,0.06)] backdrop-blur-lg dark:shadow-none">
       {/* Live emerald scroll progress bar */}
       <div className="relative h-[3px] w-full bg-border/60" aria-hidden="true">
         <motion.div
@@ -113,46 +127,45 @@ export function Navbar({
             </AnimatePresence>
           </motion.button>
 
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.92 }}
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-ink md:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-ink active:scale-95 md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </motion.button>
+          </button>
         </div>
       </div>
 
-      {/* Animated mobile navigation drawer */}
+      {/* Overlay mobile navigation drawer (never shifts page height) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
             id="mobile-nav"
             aria-label="Navigasi seluler"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-border bg-bg md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-0 right-0 top-full z-50 border-b border-border bg-bg/98 shadow-xl backdrop-blur-xl md:hidden"
           >
-            <ul className="space-y-1 px-6 py-4">
+            <ul className="divide-y divide-border/60 px-5 py-2">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id
                 return (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between py-2 font-mono text-xs font-medium ${
-                        isActive ? 'text-accent-ink' : 'text-muted hover:text-ink'
+                      onClick={(event) => handleMobileNavClick(event, item.id)}
+                      className={`flex min-h-[46px] items-center justify-between font-mono text-xs font-medium transition-colors ${
+                        isActive ? 'text-accent-ink font-semibold' : 'text-ink/85 active:text-accent-ink'
                       }`}
                     >
                       <span>{item.label[lang]}</span>
-                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                      {isActive && <span className="h-2 w-2 rounded-full bg-accent" />}
                     </a>
                   </li>
                 )

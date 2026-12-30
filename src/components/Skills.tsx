@@ -11,19 +11,19 @@ export function Skills({ lang }: SkillsProps) {
   return (
     <section
       id="keahlian"
-      className="flex flex-col justify-center py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
+      className="flex flex-col justify-center py-12 sm:py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-32px))] sm:w-[min(1160px,calc(100%-64px))]">
         <Reveal>
-          <div className="mb-10 flex items-center gap-3 font-mono text-xs font-medium tracking-[1px] text-muted">
+          <div className="mb-6 flex items-center gap-3 font-mono text-xs font-medium tracking-[1px] text-muted sm:mb-10">
             <span className="text-accent-ink">04 /</span>
             <span>{t.skillsKicker}</span>
           </div>
         </Reveal>
 
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal delay={0.05}>
-            <h2 className="text-[clamp(34px,4.5vw,56px)] font-bold leading-[1.1] tracking-[-0.04em] text-ink">
+            <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[clamp(34px,4.5vw,56px)] sm:leading-[1.1] sm:tracking-[-0.04em]">
               {t.skillsTitleStart}{' '}
               <em className="font-serif font-normal italic text-accent-ink">
                 {t.skillsTitleEm}

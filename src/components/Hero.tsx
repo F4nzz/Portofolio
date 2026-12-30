@@ -35,8 +35,8 @@ export function Hero({ lang }: HeroProps) {
       </div>
 
       {/* Centered Hero Content */}
-      <div className="mx-auto flex w-[min(1160px,calc(100%-32px))] flex-1 flex-col justify-center py-8 sm:w-[min(1160px,calc(100%-64px))] lg:py-6">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+      <div className="mx-auto flex w-[min(1160px,calc(100%-32px))] flex-1 flex-col justify-center py-6 sm:w-[min(1160px,calc(100%-64px))] lg:py-6">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
           {/* Left editorial copy */}
           <div>
             <div className="overflow-hidden">
@@ -54,7 +54,7 @@ export function Hero({ lang }: HeroProps) {
               </motion.p>
             </div>
 
-            <h1 className="mt-4 max-w-[640px] text-[clamp(34px,4.5vw,58px)] font-bold leading-[1.06] tracking-[-0.04em] text-ink">
+            <h1 className="mt-4 max-w-[640px] text-[34px] font-bold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[clamp(38px,4.5vw,58px)] sm:leading-[1.06] sm:tracking-[-0.04em]">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   className="block"
@@ -90,14 +90,14 @@ export function Hero({ lang }: HeroProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.36, ease: heroEase }}
-              className="mt-6 flex flex-wrap items-center gap-5"
+              className="mt-6 flex flex-wrap items-center gap-3 sm:gap-5"
             >
               <motion.a
                 href="#proyek"
                 whileHover={{ y: -3, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.2, ease: heroEase }}
-                className="group inline-flex items-center gap-5 rounded-xl bg-accent px-5 py-3 text-xs font-bold tracking-[0.02em] text-[#111827] shadow-[0_12px_28px_-10px_rgba(22,199,91,0.6)] hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group inline-flex flex-1 items-center justify-center gap-4 rounded-xl bg-accent px-5 py-3 text-xs font-bold tracking-[0.02em] text-[#111827] shadow-[0_12px_28px_-10px_rgba(22,199,91,0.6)] hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:gap-5"
               >
                 <span>{t.heroCta}</span>
                 <span
@@ -112,7 +112,7 @@ export function Hero({ lang }: HeroProps) {
                 href="#kontak"
                 whileHover={{ x: 3 }}
                 transition={{ duration: 0.2 }}
-                className="inline-flex items-center gap-2 py-2 text-xs font-bold text-ink transition-colors duration-200 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-xs font-bold text-ink transition-colors duration-200 hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:border-0 sm:bg-transparent sm:px-1 sm:py-2"
               >
                 <span>{t.heroSecondary}</span>
                 <span className="text-accent-ink" aria-hidden="true">↓</span>
@@ -123,7 +123,7 @@ export function Hero({ lang }: HeroProps) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.44, ease: heroEase }}
-              className="mt-7 flex flex-wrap gap-6 font-mono text-[11px] font-medium tracking-[0.7px] text-muted"
+              className="mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] font-medium tracking-[0.5px] text-muted sm:mt-7 sm:gap-6 sm:text-[11px]"
             >
               {t.heroMeta.map((item, idx) => (
                 <span key={item}>
@@ -139,7 +139,7 @@ export function Hero({ lang }: HeroProps) {
             initial={{ opacity: 0, y: 28, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: heroEase }}
-            className="relative mx-auto w-[min(78%,310px)] lg:mx-0 lg:mr-6 lg:w-full lg:max-w-[320px] lg:justify-self-end"
+            className="relative mx-auto w-[min(80%,290px)] lg:mx-0 lg:mr-6 lg:w-full lg:max-w-[320px] lg:justify-self-end"
           >
             <motion.div
               style={{ y: portraitY, rotate: portraitRotate }}
@@ -189,9 +189,9 @@ export function Hero({ lang }: HeroProps) {
       </div>
 
       {/* Bottom dark editorial quote strip anchored cleanly at the bottom of the Hero viewport */}
-      <div className="bg-dark-panel text-white">
-        <div className="mx-auto flex w-[min(1160px,calc(100%-32px))] flex-col items-start justify-between gap-2 py-4 sm:w-[min(1160px,calc(100%-64px))] md:flex-row md:items-center">
-          <p className="max-w-[760px] font-serif text-base italic leading-relaxed text-white/95 sm:text-lg">
+      <div className="border-y border-white/10 bg-dark-panel text-white">
+        <div className="mx-auto flex w-[min(1160px,calc(100%-32px))] flex-col items-start justify-between gap-2 py-5 sm:w-[min(1160px,calc(100%-64px))] sm:py-4 md:flex-row md:items-center">
+          <p className="max-w-[760px] font-serif text-[15px] italic leading-relaxed text-white/95 sm:text-lg">
             &ldquo;{t.introQuote}&rdquo;
           </p>
           <span className="shrink-0 font-mono text-[9.5px] tracking-[1.2px] text-white/60">

@@ -35,7 +35,7 @@ export function Projects({ lang }: ProjectsProps) {
   return (
     <section
       id="proyek"
-      className="flex flex-col justify-center border-t border-border/60 py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
+      className="flex flex-col justify-center border-t border-border/60 py-12 sm:py-16 lg:min-h-[calc(100svh-67px)] lg:py-12"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-32px))] sm:w-[min(1160px,calc(100%-64px))]">
         <Reveal>
@@ -44,8 +44,8 @@ export function Projects({ lang }: ProjectsProps) {
             <span>{t.projectsKicker}</span>
           </div>
 
-          <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <h2 className="text-[clamp(30px,3.8vw,46px)] font-bold leading-[1.1] tracking-[-0.04em] text-ink">
+          <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:gap-4 lg:flex-row lg:items-end">
+            <h2 className="text-[28px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[clamp(30px,3.8vw,46px)] sm:leading-[1.1] sm:tracking-[-0.04em]">
               {t.projectsTitleStart}{' '}
               <em className="font-serif font-normal italic text-accent-ink">
                 {t.projectsTitleEm}

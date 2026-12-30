@@ -46,7 +46,7 @@ export function Contact({ lang }: ContactProps) {
           <div
             ref={cardRef}
             onMouseMove={handleMouseMove}
-            className="group/contact relative overflow-hidden rounded-2xl bg-dark-panel px-7 py-12 text-white sm:px-14 sm:py-14"
+            className="group/contact relative overflow-hidden rounded-2xl bg-dark-panel px-5 py-9 text-white sm:px-14 sm:py-14"
           >
             {/* Subtle cursor-tracking emerald spotlight on desktop */}
             <div
@@ -73,23 +73,23 @@ export function Contact({ lang }: ContactProps) {
               <span>{t.contactEyebrow}</span>
             </p>
 
-            <h2 className="relative z-10 mt-6 max-w-2xl text-[clamp(36px,5.5vw,64px)] font-bold leading-[1.08] tracking-[-0.04em] text-white">
+            <h2 className="relative z-10 mt-5 max-w-2xl text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:mt-6 sm:text-[clamp(36px,5.5vw,64px)] sm:leading-[1.08] sm:tracking-[-0.04em]">
               {t.contactTitleStart}{' '}
               <em className="font-serif font-normal italic text-accent">{t.contactTitleEm}</em>
             </h2>
 
-            <div className="relative z-10 mt-9 flex flex-wrap items-center gap-4">
+            <div className="relative z-10 mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <motion.a
                 href={`mailto:${portfolio.email}`}
                 whileHover={{ y: -3, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="group inline-flex items-center gap-3 rounded-xl bg-accent px-5 py-3 text-xs font-bold text-[#111827] shadow-[0_12px_28px_-10px_rgba(22,199,91,0.55)] hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-accent px-5 py-3 text-xs font-bold text-[#111827] shadow-[0_12px_28px_-10px_rgba(22,199,91,0.55)] hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:text-sm"
               >
-                <span>{portfolio.email}</span>
+                <span className="truncate">{portfolio.email}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="inline-block shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 >
                   ↗
                 </span>
@@ -101,7 +101,7 @@ export function Contact({ lang }: ContactProps) {
                 whileTap={{ scale: 0.96 }}
                 transition={{ duration: 0.2 }}
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 font-mono text-[11px] text-white/90 transition-colors duration-200 hover:border-accent hover:text-accent cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 font-mono text-[11px] text-white/90 transition-colors duration-200 hover:border-accent hover:text-accent sm:w-auto cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -117,24 +117,26 @@ export function Contact({ lang }: ContactProps) {
               </motion.button>
             </div>
 
-            {/* Quick email subject chips (Gary Le Masson-inspired UX) */}
-            <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2">
+            {/* Quick email subject chips (stacked label cleanly above chips on mobile) */}
+            <div className="relative z-10 mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
               <span className="font-mono text-[10px] text-white/55">{t.contactQuickLabel}</span>
-              {t.contactTopics.map((topic) => (
-                <a
-                  key={topic.label}
-                  href={`mailto:${portfolio.email}?subject=${encodeURIComponent(topic.subject)}`}
-                  className="group inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] text-white/85 transition-all duration-200 hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <span>{topic.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              <div className="flex flex-wrap gap-2">
+                {t.contactTopics.map((topic) => (
+                  <a
+                    key={topic.label}
+                    href={`mailto:${portfolio.email}?subject=${encodeURIComponent(topic.subject)}`}
+                    className="group inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[10px] text-white/85 transition-all duration-200 hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    ↗
-                  </span>
-                </a>
-              ))}
+                    <span>{topic.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div className="relative z-10 mt-10 flex flex-wrap gap-6 font-mono text-[11px] text-white/75">
