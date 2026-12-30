@@ -156,8 +156,16 @@ export function Contact({ lang }: ContactProps) {
       {/* Footer anchored cleanly at the bottom of the final viewport */}
       <footer className="border-t border-border">
         <div className="mx-auto flex min-h-[70px] w-[min(1160px,calc(100%-32px))] flex-wrap items-center justify-between gap-4 py-4 font-mono text-[9.5px] tracking-[0.8px] text-muted sm:w-[min(1160px,calc(100%-64px))]">
-          <a href="#beranda" className="font-sans text-[22px] font-extrabold tracking-[-2px] text-ink">
-            FA<span className="text-accent">.</span>
+          <a
+            href="#beranda"
+            aria-label="Kembali ke beranda"
+            className="inline-flex items-center gap-2 transition-transform duration-200 hover:scale-105"
+          >
+            <img
+              src="/favicon.png"
+              alt="Logo FA"
+              className="h-7 w-7 rounded-md object-contain"
+            />
           </a>
           <span>
             © {new Date().getFullYear()} {portfolio.name.toUpperCase()}

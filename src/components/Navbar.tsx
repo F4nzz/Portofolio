@@ -58,12 +58,14 @@ export function Navbar({
           href="#beranda"
           whileHover={{ x: 2 }}
           transition={{ duration: 0.2 }}
-          className="inline-flex items-center gap-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <span className="text-[24px] font-extrabold tracking-[-2px]">
-            FA<span className="text-accent">.</span>
-          </span>
-          <span className="text-[9.5px] font-extrabold leading-[1.35] tracking-[1.2px]">
+          <img
+            src="/favicon.png"
+            alt="Logo FA Fahri Akbar Indratama"
+            className="h-9 w-9 shrink-0 rounded-lg object-contain shadow-xs"
+          />
+          <span className="text-[10px] font-extrabold leading-[1.35] tracking-[1.2px]">
             {portfolio.shortName}
             <br />
             <small className="font-mono text-[8.5px] font-normal text-muted">{t.brandSub}</small>
